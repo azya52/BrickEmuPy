@@ -1,8 +1,5 @@
-ROM_SIZE = 1024
 PAGE_SIZE = 256
 WRITE_PAGE_SIZE = 16
-
-HW_ADDR_MASK = 0xF8
 
 IDLE = 0
 ADDR_BYTE = 1
@@ -10,22 +7,24 @@ WORD_ADDR = 2
 WRITE_DATA = 3
 READ_DATA = 4
 
-class HT24LC08:
+class HT24LCXX:
     def __init__(self, config, interconnect):
         self._interconnect = interconnect
         self._interconnect.register_port_device(self)
 
         self._hw_addr = config.get("hw_address")
+        self._hw_mask = config.get("hw_mask")
         self._port = config.get("port")
         self._SDA_mask = config.get("SDA")
         self._SCL_mask = config.get("SCL")
         self._mem_path = config.get("path")
+        self._rom_size = config.get("size")
 
-        self._mem = bytearray(b'\x00' * ROM_SIZE)
+        self._mem = bytearray(b'\x00' * self._rom_size)
         if self._mem_path:
             try:
                 with open(self._mem_path, "rb") as f:
-                    self._mem = bytearray(f.read(ROM_SIZE)).ljust(ROM_SIZE, b'\x00')
+                    self._mem = bytearray(f.read(self._rom_size)).ljust(self._rom_size, b'\x00')
             except FileNotFoundError:
                 pass
 
@@ -79,7 +78,7 @@ class HT24LC08:
                             self._interconnect.emit_pin(self, self._port, self._SDA_mask, 0)                          
                         self._bit_count += 1
                     else:
-                        self._curr_addr = (self._curr_addr + 1) % ROM_SIZE
+                        self._curr_addr = (self._curr_addr + 1) % self._rom_size
                         self._tx_byte = self._mem[self._curr_addr]
                         self._bit_count = 0
 
@@ -92,9 +91,9 @@ class HT24LC08:
                         self._bit_count = 0
                         
                         if self._state == ADDR_BYTE:
-                            if ((rx_byte & HW_ADDR_MASK) == self._hw_addr):
+                            if ((rx_byte & self._hw_mask) == self._hw_addr):
                                 self._ack_phase = True
-                                self._curr_addr = ((rx_byte & ~HW_ADDR_MASK) >> 1) * PAGE_SIZE + (self._curr_addr % PAGE_SIZE)
+                                self._curr_addr = ((rx_byte & ~self._hw_mask) >> 1) * PAGE_SIZE + (self._curr_addr % PAGE_SIZE)
                                 if rx_byte & 1:
                                     self._state = READ_DATA
                                     self._tx_byte = self._mem[self._curr_addr]

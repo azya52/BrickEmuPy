@@ -34,8 +34,10 @@
 				"mask": 4
 			}
 		},
-		"HT24LC08": {
+		"HT24LCXX": {
 			"path": "./assets/Tamagotchi_v3_eu.eeprom",
+			"size": 1024,
+			"hw_mask": 248,
 			"hw_address": 160,
 			"port": "PD",
 			"SDA": 2,
