@@ -717,7 +717,7 @@ class SPLB32():
         self._T1KHZ_counter -= exec_cycles
         while (self._T1KHZ_counter <= 0):
             self._T1KHZ_counter += self._sub_clock_div * (SUB_CLOCK // 1024)
-            self._T1KHZ += 1
+            self._T1KHZ = (self._T1KHZ + 1) & 0xFFFF
             
             time_base_h = self._TIME_BASE & SFR_TIMEBASE_H_MASK            
             if (not(self._T1KHZ & SFR_TIMEBASE_H_TBL[time_base_h])):
