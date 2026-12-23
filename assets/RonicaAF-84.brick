@@ -1,0 +1,89 @@
+{
+	"id": "f253895e-4d45-4936-be03-3335b64903f2",
+	"core": "LC5732",
+	"face_path": "./assets/RonicaAF-84.svg",
+	"clock": 32768,
+	"buttons": {
+		"btnAttack": {
+			"hot_keys": [49, 32, 70]
+		},
+		"btnLeft": {
+			"hot_keys": [50, 65, 16777234]
+		},
+		"btnOff": {
+			"hot_keys": [51]
+		},
+		"btnSound": {
+			"hot_keys": [52, 77]
+		},
+		"btnStart": {
+			"hot_keys": [53, 16777220]
+		},
+		"btnUp": {
+			"hot_keys": [54, 87, 16777235]
+		},
+		"btnDown": {
+			"hot_keys": [55, 83, 16777237]
+		},
+		"btnRight": {
+			"hot_keys": [56, 68, 16777236]
+		}
+	},
+	"display": {
+		"motion_blur": 0.6,
+		"ghost_segments": 0.01,
+		"shadow": 24
+	},
+	"peripherals": {
+		"direct_input": {
+			"btnAttack": {
+				"port": "PM",
+				"mask": 8,
+				"level": 1
+			},
+			"btnLeft": {
+				"port": "PS",
+				"mask": 2,
+				"level": 1
+			},
+			"btnOff": {
+				"port": "PM",
+				"mask": 4,
+				"level": 1
+			},
+			"btnSound": {
+				"port": "PS",
+				"mask": 8,
+				"level": 1
+			},
+			"btnStart": {
+				"port": "PM",
+				"mask": 1,
+				"level": 1
+			},
+			"btnUp": {
+				"port": "PM",
+				"mask": 2,
+				"level": 1
+			},
+			"btnDown": {
+				"port": "PS",
+				"mask": 4,
+				"level": 1
+			},
+			"btnRight": {
+				"port": "PS",
+				"mask": 1,
+				"level": 1
+			}
+		}
+	},
+	"mask_options": {
+		"rom_path": "./assets/RonicaAF-84.bin",
+		"sound_freq_tbl": [
+			[415.3, 440.0, 466.16, 493.88, 523.25, 554.37, 587.33, 622.25, 659.25, 698.46, 739.99, 783.99, 830.61, 880.0, 932.33],
+			[207.65, 220.0, 233.08, 246.94, 261.63, 277.18, 293.66, 311.13, 329.63, 349.23, 369.99, 391.99, 415.3, 440.0, 466.16],
+			[103.83, 110.0, 116.54, 123.47, 130.81, 138.59, 146.83, 155.56, 164.81, 174.61, 185.0, 195.99, 207.65, 220.0, 233.08]
+		]
+	}
+}
