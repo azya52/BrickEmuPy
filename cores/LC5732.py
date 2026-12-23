@@ -274,18 +274,18 @@ class LC5732():
         return self._instr_counter
             
     def _timers_clock(self, exec_cycles):
-        if (self._cycle_counter % self._32ms_div <= exec_cycles):
+        if (self._cycle_counter % self._32ms_div < exec_cycles):
             self._STS |= STS_SCF1_PREDIV
             if (self._HEF & HEF_1_PREDIV):
                 self._HALT = 0
     
         if (self._CSTF):
-            if (self._cycle_counter % self._100ms_div <= exec_cycles):
+            if (self._cycle_counter % self._100ms_div < exec_cycles):
                 self._STS |= STS_SCF4_CHRONO
                 if (self._HEF & HEF_4_CHRONO):
                     self._HALT = 0
                             
-        if (self._cycle_counter % self._500ms_div <= exec_cycles):
+        if (self._cycle_counter % self._500ms_div < exec_cycles):
             self._STS |= STS_SCF0_PREDIV_OVFW
             if (self._HEF & HEF_0_PREDIV_OVFW):
                     self._HALT = 0
@@ -858,6 +858,7 @@ class LC5732():
     def _csec(self, opcode):
         #11111011   PREDIV15-11 <- 0; SCF0,1,4 <- 0; SCF0,1,4 
         self._STS &= ~(STS_SCF0_PREDIV_OVFW | STS_SCF1_PREDIV | STS_SCF4_CHRONO)
+        self._cycle_counter &= 0x03FF
         #to-do
         return MCLOCK_DIV
 
